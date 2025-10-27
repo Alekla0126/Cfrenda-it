@@ -1,0 +1,32 @@
+{
+  "name": "ofrenda-virtual-policia",
+  "version": "2.0.0",
+  "description": "Ofrenda virtual auténtica del Día de Muertos para la Universidad de las Ciencias Policiales",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 3000",
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'No build process needed for static site'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "dia-de-muertos",
+    "ofrenda-virtual",
+    "altar-digital",
+    "universidad-ciencias-policiales",
+    "tradicion-mexicana",
+    "calaveras-azucar",
+    "cempasuchil",
+    "copal-virtual",
+    "mictlan-digital"
+  ],
+  "author": "Universidad de las Ciencias Policiales",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/ofrenda-virtual-policia.git"
+  },
+  "homepage": "https://ofrenda-policia-virtual.vercel.app",
+  "devDependencies": {},
+  "dependencies": {}
+}

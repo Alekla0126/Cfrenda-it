@@ -1,0 +1,848 @@
+/* Variables de colores tradicionales auténticos del Día de Muertos */
+:root {
+    --naranja-cempasuchil: #FF8C00;
+    --morado-tradicion: #8B0084;
+    --amarillo-oro: #FFD700;
+    --rosa-mexicano: #E4007C;
+    --negro-mictlan: #1a1a1a;
+    --blanco-hueso: #FFF8DC;
+    --rojo-sangre: #DC143C;
+    --verde-copal: #228B22;
+    --azul-talavera: #1E3A8A;
+    --cafe-barro: #8B4513;
+    --dorado-altar: #B8860B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    background: 
+        radial-gradient(circle at 20% 20%, var(--naranja-cempasuchil) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--morado-tradicion) 0%, transparent 50%),
+        radial-gradient(circle at 40% 60%, var(--rosa-mexicano) 0%, transparent 50%),
+        linear-gradient(135deg, var(--negro-mictlan) 0%, #2d1810 50%, var(--negro-mictlan) 100%);
+    color: var(--blanco-hueso);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Papel picado cayendo */
+#papel-picado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.papel-piece {
+    position: absolute;
+    font-size: 25px;
+    animation: papel-fall linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes papel-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50vh) rotate(180deg) scale(1.2);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* Humo de copal */
+#copal-smoke {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 100px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.smoke-particle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: rgba(34, 139, 34, 0.6);
+    border-radius: 50%;
+    animation: smoke-rise 4s ease-out infinite;
+}
+
+@keyframes smoke-rise {
+    0% {
+        transform: translateX(-50%) translateY(0) scale(0.5);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translateX(calc(-50% + 20px)) translateY(-50px) scale(1);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateX(calc(-50% - 30px)) translateY(-100px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Header tradicional */
+.header {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: 
+        linear-gradient(45deg, var(--naranja-cempasuchil) 0%, transparent 50%),
+        linear-gradient(-45deg, var(--morado-tradicion) 0%, transparent 50%),
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+    position: relative;
+    z-index: 2;
+    border-bottom: 5px solid var(--dorado-altar);
+}
+
+.papel-picado-banner {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    animation: banner-sway 3s ease-in-out infinite;
+}
+
+.picado-piece {
+    font-size: 2.5rem;
+    animation: piece-dance 2s ease-in-out infinite;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+}
+
+.picado-piece:nth-child(odd) {
+    animation-delay: 0.5s;
+}
+
+@keyframes banner-sway {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes piece-dance {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.1); }
+}
+
+.main-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: var(--amarillo-oro);
+    text-shadow: 
+        4px 4px 0px var(--negro-mictlan),
+        8px 8px 10px rgba(0,0,0,0.8);
+    margin-bottom: 1rem;
+    animation: titulo-glow 3s ease-in-out infinite alternate;
+    letter-spacing: 3px;
+}
+
+@keyframes titulo-glow {
+    from { 
+        text-shadow: 
+            4px 4px 0px var(--negro-mictlan),
+            8px 8px 10px rgba(0,0,0,0.8),
+            0 0 20px var(--amarillo-oro); 
+    }
+    to { 
+        text-shadow: 
+            4px 4px 0px var(--negro-mictlan),
+            8px 8px 10px rgba(0,0,0,0.8),
+            0 0 40px var(--amarillo-oro), 
+            0 0 60px var(--naranja-cempasuchil); 
+    }
+}
+
+.subtitle {
+    font-size: 2.5rem;
+    color: var(--naranja-cempasuchil);
+    margin-bottom: 1rem;
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.university-name {
+    font-size: 1.8rem;
+    color: var(--azul-talavera);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    border: 3px solid var(--dorado-altar);
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-block;
+}
+
+.dedication {
+    font-size: 1.3rem;
+    color: var(--blanco-hueso);
+    font-style: italic;
+    max-width: 700px;
+    margin: 1.5rem auto;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.date-banner {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: linear-gradient(45deg, var(--rojo-sangre), var(--rosa-mexicano));
+    border-radius: 25px;
+    display: inline-block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.date-banner span {
+    color: var(--blanco-hueso);
+    font-weight: 600;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+/* Altar Container */
+.altar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Arco de entrada */
+.altar-arch {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.arch-decoration {
+    font-size: 3rem;
+    color: var(--amarillo-oro);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    animation: arch-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes arch-glow {
+    from { filter: brightness(1) drop-shadow(0 0 10px var(--amarillo-oro)); }
+    to { filter: brightness(1.3) drop-shadow(0 0 20px var(--naranja-cempasuchil)); }
+}
+
+/* Altar Tradicional */
+.altar-tradicional {
+    background: 
+        linear-gradient(135deg, var(--cafe-barro) 0%, var(--negro-mictlan) 100%);
+    border-radius: 25px;
+    padding: 3rem;
+    box-shadow: 
+        0 25px 50px rgba(0,0,0,0.5),
+        inset 0 0 20px rgba(184, 134, 11, 0.3);
+    border: 5px solid var(--dorado-altar);
+    position: relative;
+    overflow: hidden;
+}
+
+.altar-tradicional::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(
+        45deg, 
+        var(--naranja-cempasuchil), 
+        var(--amarillo-oro), 
+        var(--morado-tradicion), 
+        var(--rosa-mexicano),
+        var(--naranja-cempasuchil)
+    );
+    border-radius: 30px;
+    z-index: -1;
+    animation: altar-aura 6s linear infinite;
+}
+
+@keyframes altar-aura {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Niveles del altar tradicional */
+.altar-nivel {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    border-radius: 20px;
+    position: relative;
+    border: 3px solid var(--dorado-altar);
+}
+
+.nivel-superior {
+    background: 
+        radial-gradient(circle at center, var(--amarillo-oro) 0%, transparent 70%),
+        linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 140, 0, 0.2));
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(255, 215, 0, 0.3);
+}
+
+.nivel-medio {
+    background: 
+        radial-gradient(circle at center, var(--naranja-cempasuchil) 0%, transparent 70%),
+        linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(139, 5, 132, 0.2));
+    box-shadow: 0 15px 30px rgba(255, 140, 0, 0.3);
+}
+
+.nivel-inferior {
+    background: 
+        radial-gradient(circle at center, var(--morado-tradicion) 0%, transparent 70%),
+        linear-gradient(135deg, rgba(139, 5, 132, 0.3), rgba(26, 26, 26, 0.4));
+    box-shadow: 0 15px 30px rgba(139, 5, 132, 0.3);
+}
+
+.nivel-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--dorado-altar);
+}
+
+.nivel-header h3 {
+    font-size: 2.2rem;
+    color: var(--amarillo-oro);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    margin-bottom: 0.5rem;
+    animation: nivel-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes nivel-glow {
+    from { text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 20px var(--amarillo-oro); }
+    to { text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 30px var(--amarillo-oro), 0 0 40px var(--naranja-cempasuchil); }
+}
+
+.nivel-header p {
+    font-style: italic;
+    color: var(--blanco-hueso);
+    font-size: 1.1rem;
+}
+
+/* Cruz cristiana en nivel superior */
+.cruz-cristiana {
+    font-size: 4rem;
+    color: var(--dorado-altar);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    margin: 2rem 0;
+    animation: cruz-brillo 3s ease-in-out infinite alternate;
+}
+
+@keyframes cruz-brillo {
+    from { filter: brightness(1) drop-shadow(0 0 15px var(--amarillo-oro)); }
+    to { filter: brightness(1.4) drop-shadow(0 0 25px var(--blanco-hueso)); }
+}
+
+/* Fotos de los difuntos */
+.difuntos-principales {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.foto-difunto {
+    text-align: center;
+}
+
+.marco-foto {
+    background: linear-gradient(45deg, var(--dorado-altar), var(--amarillo-oro));
+    padding: 3px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.marco-foto > div {
+    background: var(--negro-mictlan);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+.computadora-foto {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: sepia(100%) hue-rotate(35deg) saturate(150%);
+    animation: foto-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes foto-glow {
+    from { filter: sepia(100%) hue-rotate(35deg) saturate(150%) brightness(1); }
+    to { filter: sepia(100%) hue-rotate(35deg) saturate(150%) brightness(1.3); }
+}
+
+.nombre-difunto {
+    color: var(--blanco-hueso);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.nombre-difunto strong {
+    color: var(--amarillo-oro);
+    font-size: 1.2rem;
+}
+
+.nombre-difunto small {
+    color: var(--naranja-cempasuchil);
+    font-style: italic;
+}
+
+/* Calaveras de azúcar */
+.calaveras-azucar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 2rem 0;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 2px solid var(--dorado-altar);
+}
+
+.calavera-container {
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.calavera-container:hover {
+    transform: translateY(-10px) scale(1.1);
+}
+
+.calavera-azucar {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    filter: hue-rotate(0deg) saturate(100%);
+    animation: calavera-dance 3s ease-in-out infinite;
+}
+
+.calavera-azucar:hover {
+    filter: hue-rotate(180deg) saturate(150%) brightness(1.3);
+    animation: calavera-spin 0.5s ease-in-out;
+}
+
+@keyframes calavera-dance {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes calavera-spin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.calavera-container span {
+    color: var(--amarillo-oro);
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    font-size: 1.1rem;
+}
+
+/* Velas tradicionales */
+.velas-section {
+    text-align: center;
+    margin: 3rem 0;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    border: 2px solid var(--naranja-cempasuchil);
+}
+
+.velas-section h4 {
+    color: var(--amarillo-oro);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.velas-container {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.vela-tradicional {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    text-align: center;
+}
+
+.vela-tradicional:hover {
+    transform: scale(1.1);
+}
+
+.cuerpo-vela {
+    width: 25px;
+    height: 80px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    margin: 0 auto;
+}
+
+.cuerpo-vela.naranja {
+    background: linear-gradient(180deg, var(--naranja-cempasuchil) 0%, #cc6600 100%);
+}
+
+.cuerpo-vela.morada {
+    background: linear-gradient(180deg, var(--morado-tradicion) 0%, #660066 100%);
+}
+
+.cuerpo-vela.amarilla {
+    background: linear-gradient(180deg, var(--amarillo-oro) 0%, #ccaa00 100%);
+}
+
+.cuerpo-vela.rosa {
+    background: linear-gradient(180deg, var(--rosa-mexicano) 0%, #cc0066 100%);
+}
+
+.llama-vela {
+    width: 15px;
+    height: 20px;
+    background: radial-gradient(circle, var(--amarillo-oro) 0%, var(--naranja-cempasuchil) 50%, var(--rojo-sangre) 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: llama-danza 1.5s ease-in-out infinite alternate;
+}
+
+.vela-tradicional.encendida .llama-vela {
+    opacity: 1;
+}
+
+@keyframes llama-danza {
+    0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+    100% { transform: translateX(-50%) scale(1.1) rotate(3deg); }
+}
+
+.cera-derretida {
+    width: 30px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.vela-tradicional.encendida .cera-derretida {
+    opacity: 1;
+}
+
+/* Flores */
+.flower-arrangement {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.flower {
+    font-size: 2.5rem;
+    animation: sway 3s ease-in-out infinite;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.flower:hover {
+    transform: scale(1.3);
+}
+
+.flower:nth-child(odd) {
+    animation-delay: 0.5s;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* Ofrendas Tradicionales */
+.traditional-offerings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.offering-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid var(--golden-yellow);
+    transition: all 0.3s ease;
+}
+
+.offering-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.offering-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Sección de Mensajes */
+.messages-section {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 3rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    border: 2px solid var(--rose-pink);
+}
+
+.messages-section h3 {
+    text-align: center;
+    color: var(--rose-pink);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.message-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.message-form textarea {
+    padding: 1rem;
+    border-radius: 10px;
+    border: 2px solid var(--golden-yellow);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--cream-white);
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    min-height: 100px;
+    resize: vertical;
+}
+
+.message-form input {
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: 2px solid var(--golden-yellow);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--cream-white);
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+}
+
+.message-form button {
+    padding: 1rem 2rem;
+    background: linear-gradient(45deg, var(--rose-pink), var(--primary-orange));
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.message-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 0, 110, 0.3);
+}
+
+.messages-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.message-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 4px solid var(--golden-yellow);
+    transition: all 0.3s ease;
+}
+
+.message-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.message-card p {
+    margin-bottom: 1rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.message-card small {
+    color: var(--golden-yellow);
+    font-weight: 600;
+}
+
+/* Galería de Recuerdos */
+.memories-gallery {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 3rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    border: 2px solid var(--primary-orange);
+}
+
+.memories-gallery h3 {
+    text-align: center;
+    color: var(--primary-orange);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.memory-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid var(--primary-orange);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.memory-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+}
+
+.memory-image {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: grayscale(50%);
+    transition: filter 0.3s ease;
+}
+
+.memory-card:hover .memory-image {
+    filter: grayscale(0%);
+}
+
+/* Footer */
+.footer {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 3px solid var(--golden-yellow);
+}
+
+.footer-content p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.music-controls {
+    margin-top: 2rem;
+}
+
+.music-controls button {
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(45deg, var(--deep-purple), var(--dark-blue));
+    color: white;
+    border: 2px solid var(--golden-yellow);
+    border-radius: 25px;
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 0.5rem;
+}
+
+.music-controls button:hover {
+    background: linear-gradient(45deg, var(--rose-pink), var(--primary-orange));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 210, 63, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .altar-container {
+        padding: 1rem;
+    }
+    
+    .altar {
+        padding: 2rem;
+    }
+    
+    .candles-container {
+        gap: 1rem;
+    }
+    
+    .computer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .messages-section,
+    .memories-gallery {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .header {
+        padding: 2rem 1rem;
+    }
+    
+    .altar {
+        padding: 1.5rem;
+    }
+    
+    .messages-section,
+    .memories-gallery {
+        padding: 1.5rem;
+    }
+}
