@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ofrenda Virtual - Universidad de las Ciencias Policiales</title>
+    <title>Ofrenda Virtual - Universidad de las Ciencias Policiales (Versión de Emergencia)</title>
     
     <!-- Meta tags para SEO -->
     <meta name="description" content="Ofrenda virtual del Día de Muertos dedicada a todas las computadoras que sirvieron en la Universidad de las Ciencias Policiales. Un altar digital tradicional mexicano.">
@@ -25,19 +25,413 @@
     <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💀</text></svg>">
     
-    <!-- Estilos y fuentes -->
-    <link rel="stylesheet" href="styles.css">
+    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+            color: #FFF8DC;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            opacity: 1 !important;
+            filter: none !important;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(45deg, #8B0084, #1a1a1a);
+            position: relative;
+            z-index: 10;
+        }
+
+        .papel-picado-banner {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .picado-piece {
+            font-size: 30px;
+            animation: papel-dance 2s ease-in-out infinite;
+        }
+
+        @keyframes papel-dance {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            color: #FFD700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #FF8C00;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .university-name {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #E4007C;
+            font-weight: 600;
+        }
+
+        .dedication {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-family: 'Dancing Script', cursive;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .date-banner {
+            background: linear-gradient(45deg, #FF8C00, #FFD700);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        /* Altar Container */
+        .altar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            opacity: 1 !important;
+        }
+
+        /* Papel picado colgante */
+        .papel-picado-colgante {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .papel-banner {
+            display: inline-flex;
+            gap: 15px;
+            padding: 20px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .papel-item {
+            font-size: 35px;
+            animation: papel-hanging 3s ease-in-out infinite;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+        }
+
+        @keyframes papel-hanging {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        /* Ofrenda Tradicional */
+        .ofrenda-tradicional {
+            perspective: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin: 50px 0;
+            opacity: 1 !important;
+        }
+
+        /* Niveles de la Ofrenda */
+        .nivel-ofrenda {
+            position: relative;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        .nivel-3 {
+            width: 600px;
+            height: 200px;
+            z-index: 3;
+        }
+
+        .nivel-2 {
+            width: 800px;
+            height: 250px;
+            z-index: 2;
+            margin-top: -20px;
+        }
+
+        .nivel-1 {
+            width: 1000px;
+            height: 300px;
+            z-index: 1;
+            margin-top: -30px;
+        }
+
+        /* Manteles */
+        .mantel-altar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .mantel-altar.morado {
+            background: linear-gradient(135deg, #8B0084, #4a0048);
+        }
+
+        .mantel-altar.rosa {
+            background: linear-gradient(135deg, #E4007C, #a0005a);
+        }
+
+        .mantel-altar.naranja {
+            background: linear-gradient(135deg, #FF8C00, #cc6600);
+        }
+
+        /* Plataforma del altar */
+        .plataforma-altar {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        /* Cruz del altar */
+        .cruz-altar {
+            font-size: 40px;
+            color: #B8860B;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        /* Fotos de difuntos */
+        .fotos-difuntos {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .marco-foto {
+            background: #B8860B;
+            padding: 8px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .foto-computadora {
+            font-size: 35px;
+            margin-bottom: 5px;
+        }
+
+        .nombre-difunto {
+            font-size: 0.8rem;
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+
+        /* Elementos de la ofrenda */
+        .comida-ofrenda, .calaveras-azucar, .velas-nivel, .velas-principales, .elementos-basicos {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .plato-ofrenda, .calavera-sugar, .elemento-ofrenda {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .plato-ofrenda:hover, .calavera-sugar:hover, .elemento-ofrenda:hover {
+            transform: translateY(-5px);
+        }
+
+        .comida-item, .calavera, .vaso, .plato-sal, .incensario, .botella, .memoria, .teclado {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .plato-ofrenda span, .calavera-sugar span, .elemento-ofrenda span {
+            font-size: 0.8rem;
+            color: #FFF8DC;
+            font-weight: bold;
+        }
+
+        /* Velas */
+        .vela-ofrenda {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .vela-ofrenda:hover {
+            transform: scale(1.1);
+        }
+
+        .vela-ofrenda.grande {
+            transform: scale(1.2);
+        }
+
+        .llama {
+            width: 8px;
+            height: 12px;
+            background: radial-gradient(circle, #FFD700, #FF8C00);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 0 auto 2px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .vela-ofrenda.encendida .llama {
+            opacity: 1;
+            animation: flama-dance 1.5s ease-in-out infinite;
+        }
+
+        @keyframes flama-dance {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        .cuerpo-vela {
+            width: 12px;
+            height: 40px;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .cuerpo-vela.blanca { background: linear-gradient(180deg, #ffffff, #f0f0f0); }
+        .cuerpo-vela.naranja { background: linear-gradient(180deg, #FF8C00, #cc6600); }
+        .cuerpo-vela.morada { background: linear-gradient(180deg, #8B0084, #4a0048); }
+        .cuerpo-vela.amarilla { background: linear-gradient(180deg, #FFD700, #ccaa00); }
+        .cuerpo-vela.rosa { background: linear-gradient(180deg, #E4007C, #a0005a); }
+        .cuerpo-vela.verde { background: linear-gradient(180deg, #228B22, #006600); }
+        .cuerpo-vela.azul { background: linear-gradient(180deg, #1E3A8A, #001a66); }
+        .cuerpo-vela.roja { background: linear-gradient(180deg, #DC143C, #990000); }
+
+        /* Flores */
+        .flores-nivel {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .flor-cempasuchil {
+            font-size: 25px;
+            animation: flor-sway 3s ease-in-out infinite;
+        }
+
+        @keyframes flor-sway {
+            0%, 100% { transform: rotate(-3deg) scale(1); }
+            50% { transform: rotate(3deg) scale(1.05); }
+        }
+
+        /* Controles */
+        .controles-interactivos {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 20px;
+            border: 2px solid #B8860B;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .controles-header h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .controles-velas {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-control {
+            background: linear-gradient(45deg, #FF8C00, #FFD700);
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+        }
+
+        .btn-control:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,140,0,0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nivel-3 { width: 350px; height: 150px; }
+            .nivel-2 { width: 450px; height: 180px; }
+            .nivel-1 { width: 550px; height: 220px; }
+            
+            .main-title { font-size: 2.2rem; }
+            .subtitle { font-size: 1.4rem; }
+            .university-name { font-size: 1.2rem; }
+        }
+
+        /* Test de visibilidad */
+        .test-visibility {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #FF0000;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 9999;
+        }
+    </style>
 </head>
 <body>
-    <!-- Papel picado cayendo -->
-    <div id="papel-picado"></div>
-    
-    <!-- Copal virtual -->
-    <div id="copal-smoke"></div>
-    
+    <!-- Test de visibilidad -->
+    <div class="test-visibility">
+        ✅ CSS CARGADO - Si ves esto, el problema está solucionado
+    </div>
+
     <!-- Header con diseño tradicional -->
     <header class="header">
         <div class="papel-picado-banner">
@@ -63,311 +457,278 @@
         </div>
     </header>
 
-    <!-- Altar Principal Tradicional Mexicano -->
+    <!-- Altar Principal Tradicional Mexicano con Niveles Escalonados -->
     <main class="altar-container">
-        <!-- Arco de entrada al altar -->
-        <div class="altar-arch">
-            <div class="arch-decoration">🌼 💀 🌼 💀 🌼 💀 🌼</div>
+        <!-- Papel picado colgante superior -->
+        <div class="papel-picado-colgante">
+            <div class="papel-banner">
+                <span class="papel-item naranja">🏮</span>
+                <span class="papel-item morado">🎭</span>
+                <span class="papel-item amarillo">⭐</span>
+                <span class="papel-item rosa">🌸</span>
+                <span class="papel-item verde">🍃</span>
+                <span class="papel-item azul">💙</span>
+                <span class="papel-item naranja">🏮</span>
+                <span class="papel-item morado">🎭</span>
+                <span class="papel-item amarillo">⭐</span>
+                <span class="papel-item rosa">🌸</span>
+            </div>
         </div>
         
-        <section class="altar-tradicional">
-            <!-- NIVEL SUPERIOR - Cielo/Divino -->
-            <div class="altar-nivel nivel-superior">
-                <div class="nivel-header">
-                    <h3>🌟 NIVEL CELESTIAL 🌟</h3>
-                    <p>Donde las almas de nuestras computadoras descansan</p>
-                </div>
-                
-                <div class="cruz-cristiana">✝️</div>
-                
-                <div class="difuntos-principales">
-                    <div class="foto-difunto">
+        <!-- Ofrenda Tradicional con 3 Niveles Escalonados -->
+        <section class="ofrenda-tradicional">
+            
+            <!-- NIVEL 3 - SUPERIOR (Más pequeño, atrás) -->
+            <div class="nivel-ofrenda nivel-3">
+                <div class="mantel-altar morado"></div>
+                <div class="plataforma-altar">
+                    <!-- Cruz o imagen religiosa -->
+                    <div class="cruz-altar">✝️</div>
+                    
+                    <!-- Fotos de los difuntos digitales -->
+                    <div class="fotos-difuntos">
                         <div class="marco-foto">
-                            <div class="computadora-foto">🖥️</div>
-                            <div class="nombre-difunto">
-                                <strong>Servidor Principal</strong><br>
-                                <small>"El Guardián de Datos"</small><br>
-                                <em>2010 - 2024</em>
-                            </div>
+                            <div class="foto-computadora">🖥️</div>
+                            <div class="nombre-difunto">Servidor Principal<br><small>2010-2024</small></div>
+                        </div>
+                        <div class="marco-foto">
+                            <div class="foto-computadora">💻</div>
+                            <div class="nombre-difunto">Laptops Lab<br><small>2015-2024</small></div>
+                        </div>
+                        <div class="marco-foto">
+                            <div class="foto-computadora">🖨️</div>
+                            <div class="nombre-difunto">Impresoras<br><small>2012-2024</small></div>
                         </div>
                     </div>
                     
-                    <div class="foto-difunto">
-                        <div class="marco-foto">
-                            <div class="computadora-foto">�</div>
-                            <div class="nombre-difunto">
-                                <strong>Laptops del Laboratorio</strong><br>
-                                <small>"Las Compañeras Fieles"</small><br>
-                                <em>2015 - 2024</em>
-                            </div>
+                    <!-- Velas del nivel superior -->
+                    <div class="velas-nivel">
+                        <div class="vela-ofrenda encendida" data-vela="1">
+                            <div class="llama"></div>
+                            <div class="cuerpo-vela blanca"></div>
                         </div>
-                    </div>
-                    
-                    <div class="foto-difunto">
-                        <div class="marco-foto">
-                            <div class="computadora-foto">🖨️</div>
-                            <div class="nombre-difunto">
-                                <strong>Impresoras</strong><br>
-                                <small>"Las Dadoras de Documentos"</small><br>
-                                <em>2012 - 2024</em>
-                            </div>
+                        <div class="vela-ofrenda encendida" data-vela="2">
+                            <div class="llama"></div>
+                            <div class="cuerpo-vela blanca"></div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- NIVEL MEDIO - Tierra/Ofrendas -->
-            <div class="altar-nivel nivel-medio">
-                <div class="nivel-header">
-                    <h3>🌮 NIVEL TERRENAL 🌮</h3>
-                    <p>Ofrendas para alimentar las almas digitales</p>
-                </div>
-                
-                <!-- Calaveras de azúcar -->
-                <div class="calaveras-azucar">
-                    <div class="calavera-container">
-                        <div class="calavera-azucar" data-name="Dell">💀</div>
-                        <span>Dell</span>
+            
+            <!-- NIVEL 2 - MEDIO (Mediano, centro) -->
+            <div class="nivel-ofrenda nivel-2">
+                <div class="mantel-altar rosa"></div>
+                <div class="plataforma-altar">
+                    <!-- Comida tradicional -->
+                    <div class="comida-ofrenda">
+                        <div class="plato-ofrenda">
+                            <div class="comida-item">🍞</div>
+                            <span>Pan de Muerto</span>
+                        </div>
+                        <div class="plato-ofrenda">
+                            <div class="comida-item">🍎</div>
+                            <span>Frutas</span>
+                        </div>
+                        <div class="plato-ofrenda">
+                            <div class="comida-item">🫔</div>
+                            <span>Tamales</span>
+                        </div>
+                        <div class="plato-ofrenda">
+                            <div class="comida-item">🍫</div>
+                            <span>Dulces</span>
+                        </div>
+                        <div class="plato-ofrenda">
+                            <div class="comida-item">🍊</div>
+                            <span>Naranjas</span>
+                        </div>
                     </div>
-                    <div class="calavera-container">
-                        <div class="calavera-azucar" data-name="HP">💀</div>
-                        <span>HP</span>
+                    
+                    <!-- Calaveras de azúcar -->
+                    <div class="calaveras-azucar">
+                        <div class="calavera-sugar" data-name="Dell">
+                            <div class="calavera">💀</div>
+                            <span>Dell</span>
+                        </div>
+                        <div class="calavera-sugar" data-name="HP">
+                            <div class="calavera">💀</div>
+                            <span>HP</span>
+                        </div>
+                        <div class="calavera-sugar" data-name="Lenovo">
+                            <div class="calavera">💀</div>
+                            <span>Lenovo</span>
+                        </div>
+                        <div class="calavera-sugar" data-name="Acer">
+                            <div class="calavera">💀</div>
+                            <span>Acer</span>
+                        </div>
                     </div>
-                    <div class="calavera-container">
-                        <div class="calavera-azucar" data-name="Lenovo">💀</div>
-                        <span>Lenovo</span>
-                    </div>
-                    <div class="calavera-container">
-                        <div class="calavera-azucar" data-name="Acer">💀</div>
-                        <span>Acer</span>
-                    </div>
-                </div>
-                
-                <!-- Velas tradicionales -->
-                <div class="velas-section">
-                    <h4>🕯️ Enciende las Velas Sagradas 🕯️</h4>
-                    <div class="velas-container">
-                        <div class="vela-tradicional" data-vela="1">
-                            <div class="llama-vela"></div>
+                    
+                    <!-- Velas medianas -->
+                    <div class="velas-nivel">
+                        <div class="vela-ofrenda encendida" data-vela="3">
+                            <div class="llama"></div>
                             <div class="cuerpo-vela naranja"></div>
-                            <div class="cera-derretida"></div>
                         </div>
-                        <div class="vela-tradicional" data-vela="2">
-                            <div class="llama-vela"></div>
+                        <div class="vela-ofrenda encendida" data-vela="4">
+                            <div class="llama"></div>
                             <div class="cuerpo-vela morada"></div>
-                            <div class="cera-derretida"></div>
                         </div>
-                        <div class="vela-tradicional" data-vela="3">
-                            <div class="llama-vela"></div>
+                        <div class="vela-ofrenda encendida" data-vela="5">
+                            <div class="llama"></div>
                             <div class="cuerpo-vela amarilla"></div>
-                            <div class="cera-derretida"></div>
                         </div>
-                        <div class="vela-tradicional" data-vela="4">
-                            <div class="llama-vela"></div>
+                        <div class="vela-ofrenda encendida" data-vela="6">
+                            <div class="llama"></div>
                             <div class="cuerpo-vela rosa"></div>
-                            <div class="cera-derretida"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Flores de cempasúchil -->
+                    <div class="flores-nivel">
+                        <div class="flor-cempasuchil">🌼</div>
+                        <div class="flor-cempasuchil">🌻</div>
+                        <div class="flor-cempasuchil">🌼</div>
+                        <div class="flor-cempasuchil">🌻</div>
+                        <div class="flor-cempasuchil">🌼</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NIVEL 1 - INFERIOR (Más grande, frente) -->
+            <div class="nivel-ofrenda nivel-1">
+                <div class="mantel-altar naranja"></div>
+                <div class="plataforma-altar">
+                    <!-- Elementos básicos de la ofrenda -->
+                    <div class="elementos-basicos">
+                        <div class="elemento-ofrenda">
+                            <div class="recipiente-agua">
+                                <div class="vaso">💧</div>
+                            </div>
+                            <span>Agua</span>
+                        </div>
+                        <div class="elemento-ofrenda">
+                            <div class="sal-plato">
+                                <div class="plato-sal">🧂</div>
+                            </div>
+                            <span>Sal</span>
+                        </div>
+                        <div class="elemento-ofrenda">
+                            <div class="copal-incienso">
+                                <div class="incensario">🌿</div>
+                            </div>
+                            <span>Copal</span>
+                        </div>
+                        <div class="elemento-ofrenda">
+                            <div class="bebida-alcoholica">
+                                <div class="botella">🍷</div>
+                            </div>
+                            <span>Mezcal</span>
+                        </div>
+                        <div class="elemento-ofrenda">
+                            <div class="objeto-personal">
+                                <div class="memoria">💽</div>
+                            </div>
+                            <span>Memorias</span>
+                        </div>
+                        <div class="elemento-ofrenda">
+                            <div class="objeto-personal">
+                                <div class="teclado">⌨️</div>
+                            </div>
+                            <span>Teclados</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Velas grandes del frente -->
+                    <div class="velas-principales">
+                        <div class="vela-ofrenda grande encendida" data-vela="7">
+                            <div class="llama"></div>
+                            <div class="cuerpo-vela rosa"></div>
+                        </div>
+                        <div class="vela-ofrenda grande encendida" data-vela="8">
+                            <div class="llama"></div>
+                            <div class="cuerpo-vela verde"></div>
+                        </div>
+                        <div class="vela-ofrenda grande encendida" data-vela="9">
+                            <div class="llama"></div>
+                            <div class="cuerpo-vela azul"></div>
+                        </div>
+                        <div class="vela-ofrenda grande encendida" data-vela="10">
+                            <div class="llama"></div>
+                            <div class="cuerpo-vela roja"></div>
+                        </div>
+                        <div class="vela-ofrenda grande encendida" data-vela="11">
+                            <div class="llama"></div>
+                            <div class="cuerpo-vela amarilla"></div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Cempasúchil -->
-                <div class="cempasuchil-section">
-                    <div class="flor-cempasuchil">🌼</div>
-                    <div class="flor-cempasuchil">🌻</div>
-                    <div class="flor-cempasuchil">�</div>
-                    <div class="flor-cempasuchil">🌻</div>
-                    <div class="flor-cempasuchil">�</div>
-                </div>
-            </div>
-
-            <!-- NIVEL INFERIOR - Inframundo -->
-            <div class="altar-nivel nivel-inferior">
-                <div class="nivel-header">
-                    <h3>🔥 NIVEL DEL MICTLÁN 🔥</h3>
-                    <p>Elementos sagrados para el viaje eterno</p>
-                </div>
-                
-                <div class="elementos-sagrados">
-                    <div class="elemento-sagrado">
-                        <div class="elemento-icon">🍞</div>
-                        <p><strong>Pan de Muerto</strong><br>Alimento para el viaje</p>
-                    </div>
-                    
-                    <div class="elemento-sagrado">
-                        <div class="elemento-icon">🧂</div>
-                        <p><strong>Sal</strong><br>Purificación del alma</p>
-                    </div>
-                    
-                    <div class="elemento-sagrado">
-                        <div class="elemento-icon">💧</div>
-                        <p><strong>Agua</strong><br>Calmar la sed eterna</p>
-                    </div>
-                    
-                    <div class="elemento-sagrado">
-                        <div class="elemento-icon">�</div>
-                        <p><strong>Copal</strong><br>Incienso sagrado</p>
-                    </div>
-                    
-                    <div class="elemento-sagrado">
-                        <div class="elemento-icon">🍷</div>
-                        <p><strong>Vino</strong><br>Alegría para los difuntos</p>
-                    </div>
-                    
-                    <div class="elemento-sagrado">
-                        <div class="elemento-icon">💽</div>
-                        <p><strong>Discos de Datos</strong><br>Recuerdos digitales</p>
-                    </div>
-                </div>
-                
-                <!-- Papel picado -->
-                <div class="papel-picado-altar">
-                    <div class="papel-piece naranja">🏮</div>
-                    <div class="papel-piece morado">🎭</div>
-                    <div class="papel-piece amarillo">⭐</div>
-                    <div class="papel-piece rosa">🌸</div>
-                    <div class="papel-piece naranja">🏮</div>
-                    <div class="papel-piece morado">🎭</div>
-                    <div class="papel-piece amarillo">⭐</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Libro de Recuerdos -->
-        <section class="libro-recuerdos">
-            <div class="libro-header">
-                <h3>� LIBRO DE RECUERDOS DIGITALES 📖</h3>
-                <p>Deja tu oración o recuerdo para las almas de nuestras computadoras</p>
             </div>
             
-            <div class="pergamino-mensaje">
-                <textarea id="messageText" placeholder="Escribe aquí tu recuerdo, oración o despedida para nuestras fieles compañeras digitales..."></textarea>
-                <input type="text" id="authorName" placeholder="Tu nombre o cargo (opcional)">
-                <button id="addMessage">🕯️ Dejar Ofrenda de Palabras</button>
-            </div>
-            
-            <div class="mensajes-altar" id="messagesDisplay">
-                <!-- Mensajes predefinidos para universidad policial -->
-                <div class="pergamino-recuerdo">
-                    <div class="sello-universitario">🏛️</div>
-                    <p>"Gracias por procesar miles de reportes policiales sin quejarte. Tu servicio fue invaluable para la justicia."</p>
-                    <small>- Comandante en Sistemas</small>
-                </div>
-                
-                <div class="pergamino-recuerdo">
-                    <div class="sello-universitario">⚖️</div>
-                    <p>"Cada base de datos criminal que almacenaste ayudó a resolver casos. Descansa en paz, fiel guardiana."</p>
-                    <small>- Investigador Digital</small>
-                </div>
-                
-                <div class="pergamino-recuerdo">
-                    <div class="sello-universitario">🎓</div>
-                    <p>"Fuiste testigo silencioso de la formación de nuevos policías. Tu legado perdura en cada graduado."</p>
-                    <small>- Profesor de Criminalística</small>
-                </div>
-                
-                <div class="pergamino-recuerdo">
-                    <div class="sello-universitario">👮</div>
-                    <p>"Gracias por almacenar evidencias digitales que llevaron criminales ante la justicia. Honor y gloria."</p>
-                    <small>- Cadete 2024</small>
-                </div>
-            </div>
         </section>
 
-        <!-- Retablo de Memorias -->
-        <section class="retablo-memorias">
-            <div class="retablo-header">
-                <h3>�️ RETABLO DE MEMORIAS DIGITALES 🖼️</h3>
-                <p>Escenas de la vida digital en la Universidad de las Ciencias Policiales</p>
+        <!-- Sección Interactive de Encender Velas -->
+        <section class="controles-interactivos">
+            <div class="controles-header">
+                <h3>🕯️ Enciende las Velas de la Ofrenda 🕯️</h3>
+                <p>Haz clic en las velas para honrar a nuestras computadoras</p>
             </div>
             
-            <div class="retablo-grid">
-                <div class="retablo-scene">
-                    <div class="scene-frame">
-                        <div class="scene-image">�‍♂️�</div>
-                        <h4>El Investigador y su Fiel Computadora</h4>
-                        <p>Noches enteras analizando evidencias digitales</p>
-                    </div>
-                </div>
-                
-                <div class="retablo-scene">
-                    <div class="scene-frame">
-                        <div class="scene-image">🎓🖥️</div>
-                        <h4>La Formación de Nuevos Cadetes</h4>
-                        <p>Miles de estudiantes aprendieron con estas máquinas</p>
-                    </div>
-                </div>
-                
-                <div class="retablo-scene">
-                    <div class="scene-frame">
-                        <div class="scene-image">�⚖️</div>
-                        <h4>Estadísticas para la Justicia</h4>
-                        <p>Datos cruciales para combatir el crimen</p>
-                    </div>
-                </div>
-                
-                <div class="retablo-scene">
-                    <div class="scene-frame">
-                        <div class="scene-image">🖨️📄</div>
-                        <h4>Documentos Oficiales</h4>
-                        <p>Certificados, reportes y constancias impresas</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Oración Final -->
-        <section class="oracion-final">
-            <div class="marco-oracion">
-                <h3>🙏 ORACIÓN PARA LAS ALMAS DIGITALES �</h3>
-                <div class="texto-oracion">
-                    <p><em>"Oh almas de silicio y circuitos,<br>
-                    que servisteis con honor a la justicia,<br>
-                    que guardasteis secretos de investigaciones,<br>
-                    que formasteis a defensores del orden,<br><br>
-                    
-                    Descansad en paz en el cielo digital,<br>
-                    donde no hay virus ni fallas de sistema,<br>
-                    donde la memoria es infinita<br>
-                    y los datos son eternos.<br><br>
-                    
-                    Gracias por vuestro servicio silencioso<br>
-                    a la Universidad de las Ciencias Policiales.<br>
-                    Amén. 💻🕊️"</em></p>
-                </div>
+            <div class="controles-velas">
+                <button class="btn-control" onclick="encenderTodasLasVelas()">🔥 Encender Todas</button>
+                <button class="btn-control" onclick="apagarTodasLasVelas()">❄️ Apagar Todas</button>
+                <button class="btn-control" onclick="efectoVelasParpadeo()">✨ Parpadeo Ritual</button>
             </div>
         </section>
     </main>
 
-    <!-- Footer Tradicional -->
-    <footer class="footer-tradicional">
-        <div class="footer-decoracion">
-            <div class="decoracion-item">�</div>
-            <div class="decoracion-item">🌼</div>
-            <div class="decoracion-item">🕯️</div>
-            <div class="decoracion-item">⚖️</div>
-            <div class="decoracion-item">🕯️</div>
-            <div class="decoracion-item">🌼</div>
-            <div class="decoracion-item">💀</div>
-        </div>
-        
-        <div class="footer-content">
-            <h4>🏛️ Universidad de las Ciencias Policiales 🏛️</h4>
-            <p>Ofrenda Virtual del Día de Muertos • 1 y 2 de Noviembre 2025</p>
-            <p><em>"Honrando a nuestras fieles compañeras digitales"</em></p>
-            
-            <div class="controles-ceremonia">
-                <button id="playMusic">🎵 Música Ceremonial</button>
-                <button id="stopMusic" style="display: none;">⏹️ Silencio</button>
-                <button id="encenderCopal">🌿 Encender Copal Virtual</button>
-            </div>
-            
-            <div class="firma-institucional">
-                <p><small>Con respeto y gratitud hacia la tecnología que nos sirvió</small></p>
-                <p><small>Universidad de las Ciencias Policiales - Tradición y Honor</small></p>
-            </div>
-        </div>
-    </footer>
+    <script>
+        // JavaScript básico para interactividad
+        let velasEncendidas = new Set();
 
-    <script src="script.js"></script>
+        // Inicializar velas encendidas
+        document.querySelectorAll('.vela-ofrenda.encendida').forEach(vela => {
+            const velaId = vela.getAttribute('data-vela');
+            if (velaId) velasEncendidas.add(velaId);
+        });
+
+        // Funciones básicas
+        function encenderTodasLasVelas() {
+            document.querySelectorAll('.vela-ofrenda').forEach(vela => {
+                vela.classList.add('encendida');
+            });
+        }
+
+        function apagarTodasLasVelas() {
+            document.querySelectorAll('.vela-ofrenda').forEach(vela => {
+                vela.classList.remove('encendida');
+            });
+        }
+
+        function efectoVelasParpadeo() {
+            document.querySelectorAll('.vela-ofrenda.encendida').forEach(vela => {
+                vela.style.animation = 'none';
+                setTimeout(() => {
+                    vela.style.animation = '';
+                }, 100);
+            });
+        }
+
+        // Interactividad con velas
+        document.querySelectorAll('.vela-ofrenda').forEach(vela => {
+            vela.addEventListener('click', () => {
+                vela.classList.toggle('encendida');
+            });
+        });
+
+        // Interactividad con calaveras
+        document.querySelectorAll('.calavera-sugar').forEach(calavera => {
+            calavera.addEventListener('click', () => {
+                const name = calavera.getAttribute('data-name');
+                alert(`💀 ${name || 'Calavera'} dice: "Gracias por recordarnos en esta ofrenda digital"`);
+            });
+        });
+
+        console.log('✅ Ofrenda Virtual cargada correctamente');
+    </script>
 </body>
 </html>

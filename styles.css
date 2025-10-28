@@ -30,6 +30,8 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    opacity: 1 !important;
+    filter: none !important;
 }
 
 /* Papel picado cayendo */
@@ -103,746 +105,809 @@ body {
     }
 }
 
-/* Header tradicional */
+/* Header */
 .header {
     text-align: center;
-    padding: 3rem 2rem;
-    background: 
-        linear-gradient(45deg, var(--naranja-cempasuchil) 0%, transparent 50%),
-        linear-gradient(-45deg, var(--morado-tradicion) 0%, transparent 50%),
-        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+    padding: 40px 20px;
+    background: linear-gradient(45deg, var(--morado-tradicion), var(--negro-mictlan));
     position: relative;
-    z-index: 2;
-    border-bottom: 5px solid var(--dorado-altar);
+    z-index: 10;
 }
 
 .papel-picado-banner {
     display: flex;
     justify-content: center;
-    gap: 2rem;
-    margin-bottom: 2rem;
-    animation: banner-sway 3s ease-in-out infinite;
+    gap: 10px;
+    margin-bottom: 20px;
+    animation: papel-sway 3s ease-in-out infinite;
 }
 
 .picado-piece {
-    font-size: 2.5rem;
-    animation: piece-dance 2s ease-in-out infinite;
-    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+    font-size: 30px;
+    animation: papel-dance 2s ease-in-out infinite;
 }
 
 .picado-piece:nth-child(odd) {
     animation-delay: 0.5s;
 }
 
-@keyframes banner-sway {
+@keyframes papel-sway {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
 }
 
-@keyframes piece-dance {
+@keyframes papel-dance {
     0%, 100% { transform: rotate(-5deg) scale(1); }
     50% { transform: rotate(5deg) scale(1.1); }
 }
 
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
 .main-title {
-    font-size: 4.5rem;
+    font-size: 3.5rem;
     font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
     color: var(--amarillo-oro);
-    text-shadow: 
-        4px 4px 0px var(--negro-mictlan),
-        8px 8px 10px rgba(0,0,0,0.8);
-    margin-bottom: 1rem;
-    animation: titulo-glow 3s ease-in-out infinite alternate;
+    text-transform: uppercase;
     letter-spacing: 3px;
 }
 
-@keyframes titulo-glow {
-    from { 
-        text-shadow: 
-            4px 4px 0px var(--negro-mictlan),
-            8px 8px 10px rgba(0,0,0,0.8),
-            0 0 20px var(--amarillo-oro); 
-    }
-    to { 
-        text-shadow: 
-            4px 4px 0px var(--negro-mictlan),
-            8px 8px 10px rgba(0,0,0,0.8),
-            0 0 40px var(--amarillo-oro), 
-            0 0 60px var(--naranja-cempasuchil); 
-    }
-}
-
 .subtitle {
-    font-size: 2.5rem;
+    font-size: 2rem;
+    margin-bottom: 10px;
     color: var(--naranja-cempasuchil);
-    margin-bottom: 1rem;
     font-family: 'Dancing Script', cursive;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
 }
 
 .university-name {
-    font-size: 1.8rem;
-    color: var(--azul-talavera);
-    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--rosa-mexicano);
     font-weight: 600;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
-    border: 3px solid var(--dorado-altar);
-    padding: 1rem 2rem;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.1);
-    display: inline-block;
 }
 
 .dedication {
-    font-size: 1.3rem;
-    color: var(--blanco-hueso);
-    font-style: italic;
-    max-width: 700px;
-    margin: 1.5rem auto;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    font-family: 'Dancing Script', cursive;
     line-height: 1.6;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    font-style: italic;
 }
 
 .date-banner {
-    margin-top: 2rem;
-    padding: 1rem;
-    background: linear-gradient(45deg, var(--rojo-sangre), var(--rosa-mexicano));
+    background: linear-gradient(45deg, var(--naranja-cempasuchil), var(--amarillo-oro));
+    padding: 10px 20px;
     border-radius: 25px;
     display: inline-block;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
-
-.date-banner span {
-    color: var(--blanco-hueso);
-    font-weight: 600;
-    font-size: 1.2rem;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    font-weight: bold;
+    color: var(--negro-mictlan);
 }
 
 /* Altar Container */
 .altar-container {
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 40px 20px;
     position: relative;
-    z-index: 2;
+    z-index: 10;
 }
 
-/* Arco de entrada */
-.altar-arch {
+/* Papel picado colgante */
+.papel-picado-colgante {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 30px;
 }
 
-.arch-decoration {
-    font-size: 3rem;
-    color: var(--amarillo-oro);
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-    animation: arch-glow 2s ease-in-out infinite alternate;
+.papel-banner {
+    display: inline-flex;
+    gap: 15px;
+    padding: 20px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
-@keyframes arch-glow {
-    from { filter: brightness(1) drop-shadow(0 0 10px var(--amarillo-oro)); }
-    to { filter: brightness(1.3) drop-shadow(0 0 20px var(--naranja-cempasuchil)); }
+.papel-item {
+    font-size: 35px;
+    animation: papel-hanging 3s ease-in-out infinite;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
 }
 
-/* Altar Tradicional */
-.altar-tradicional {
-    background: 
-        linear-gradient(135deg, var(--cafe-barro) 0%, var(--negro-mictlan) 100%);
-    border-radius: 25px;
-    padding: 3rem;
-    box-shadow: 
-        0 25px 50px rgba(0,0,0,0.5),
-        inset 0 0 20px rgba(184, 134, 11, 0.3);
-    border: 5px solid var(--dorado-altar);
+.papel-item:nth-child(even) {
+    animation-delay: 1s;
+}
+
+@keyframes papel-hanging {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* Ofrenda Tradicional con Niveles Escalonados */
+.ofrenda-tradicional {
+    perspective: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 50px 0;
+}
+
+/* Niveles de la Ofrenda */
+.nivel-ofrenda {
     position: relative;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
     overflow: hidden;
 }
 
-.altar-tradicional::before {
-    content: '';
+/* Nivel 3 - Superior (más pequeño) */
+.nivel-3 {
+    width: 600px;
+    height: 200px;
+    z-index: 3;
+    transform: translateZ(40px);
+}
+
+/* Nivel 2 - Medio */
+.nivel-2 {
+    width: 800px;
+    height: 250px;
+    z-index: 2;
+    transform: translateZ(20px);
+    margin-top: -20px;
+}
+
+/* Nivel 1 - Inferior (más grande) */
+.nivel-1 {
+    width: 1000px;
+    height: 300px;
+    z-index: 1;
+    transform: translateZ(0px);
+    margin-top: -30px;
+}
+
+/* Manteles de los altares */
+.mantel-altar {
     position: absolute;
-    top: -5px;
-    left: -5px;
-    right: -5px;
-    bottom: -5px;
-    background: linear-gradient(
-        45deg, 
-        var(--naranja-cempasuchil), 
-        var(--amarillo-oro), 
-        var(--morado-tradicion), 
-        var(--rosa-mexicano),
-        var(--naranja-cempasuchil)
-    );
-    border-radius: 30px;
-    z-index: -1;
-    animation: altar-aura 6s linear infinite;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+    background: linear-gradient(135deg, var(--morado-tradicion), var(--negro-mictlan));
 }
 
-@keyframes altar-aura {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+.mantel-altar.morado {
+    background: linear-gradient(135deg, var(--morado-tradicion), #4a0048);
 }
 
-/* Niveles del altar tradicional */
-.altar-nivel {
-    margin-bottom: 3rem;
-    padding: 2rem;
-    border-radius: 20px;
+.mantel-altar.rosa {
+    background: linear-gradient(135deg, var(--rosa-mexicano), #a0005a);
+}
+
+.mantel-altar.naranja {
+    background: linear-gradient(135deg, var(--naranja-cempasuchil), #cc6600);
+}
+
+/* Plataforma del altar */
+.plataforma-altar {
     position: relative;
-    border: 3px solid var(--dorado-altar);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+    z-index: 2;
 }
 
-.nivel-superior {
-    background: 
-        radial-gradient(circle at center, var(--amarillo-oro) 0%, transparent 70%),
-        linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 140, 0, 0.2));
-    text-align: center;
-    box-shadow: 0 15px 30px rgba(255, 215, 0, 0.3);
-}
-
-.nivel-medio {
-    background: 
-        radial-gradient(circle at center, var(--naranja-cempasuchil) 0%, transparent 70%),
-        linear-gradient(135deg, rgba(255, 140, 0, 0.3), rgba(139, 5, 132, 0.2));
-    box-shadow: 0 15px 30px rgba(255, 140, 0, 0.3);
-}
-
-.nivel-inferior {
-    background: 
-        radial-gradient(circle at center, var(--morado-tradicion) 0%, transparent 70%),
-        linear-gradient(135deg, rgba(139, 5, 132, 0.3), rgba(26, 26, 26, 0.4));
-    box-shadow: 0 15px 30px rgba(139, 5, 132, 0.3);
-}
-
-.nivel-header {
-    text-align: center;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid var(--dorado-altar);
-}
-
-.nivel-header h3 {
-    font-size: 2.2rem;
-    color: var(--amarillo-oro);
-    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
-    margin-bottom: 0.5rem;
-    animation: nivel-glow 2s ease-in-out infinite alternate;
-}
-
-@keyframes nivel-glow {
-    from { text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 20px var(--amarillo-oro); }
-    to { text-shadow: 3px 3px 6px rgba(0,0,0,0.8), 0 0 30px var(--amarillo-oro), 0 0 40px var(--naranja-cempasuchil); }
-}
-
-.nivel-header p {
-    font-style: italic;
-    color: var(--blanco-hueso);
-    font-size: 1.1rem;
-}
-
-/* Cruz cristiana en nivel superior */
-.cruz-cristiana {
-    font-size: 4rem;
+/* Cruz del altar */
+.cruz-altar {
+    font-size: 40px;
     color: var(--dorado-altar);
-    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
-    margin: 2rem 0;
-    animation: cruz-brillo 3s ease-in-out infinite alternate;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    animation: cruz-glow 4s ease-in-out infinite;
 }
 
-@keyframes cruz-brillo {
-    from { filter: brightness(1) drop-shadow(0 0 15px var(--amarillo-oro)); }
-    to { filter: brightness(1.4) drop-shadow(0 0 25px var(--blanco-hueso)); }
+@keyframes cruz-glow {
+    0%, 100% { 
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        transform: scale(1);
+    }
+    50% { 
+        text-shadow: 0 0 20px var(--amarillo-oro), 2px 2px 4px rgba(0,0,0,0.7);
+        transform: scale(1.1);
+    }
 }
 
-/* Fotos de los difuntos */
-.difuntos-principales {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
-.foto-difunto {
-    text-align: center;
+/* Fotos de difuntos */
+.fotos-difuntos {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .marco-foto {
-    background: linear-gradient(45deg, var(--dorado-altar), var(--amarillo-oro));
-    padding: 3px;
-    border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    background: var(--dorado-altar);
+    padding: 8px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
 }
 
-.marco-foto > div {
-    background: var(--negro-mictlan);
-    border-radius: 12px;
-    padding: 1.5rem;
+.marco-foto:hover {
+    transform: scale(1.05);
 }
 
-.computadora-foto {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    filter: sepia(100%) hue-rotate(35deg) saturate(150%);
-    animation: foto-glow 2s ease-in-out infinite alternate;
-}
-
-@keyframes foto-glow {
-    from { filter: sepia(100%) hue-rotate(35deg) saturate(150%) brightness(1); }
-    to { filter: sepia(100%) hue-rotate(35deg) saturate(150%) brightness(1.3); }
+.foto-computadora {
+    font-size: 35px;
+    margin-bottom: 5px;
 }
 
 .nombre-difunto {
+    font-size: 0.8rem;
+    color: var(--negro-mictlan);
+    font-weight: bold;
+}
+
+/* Comida de la ofrenda */
+.comida-ofrenda {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.plato-ofrenda {
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.plato-ofrenda:hover {
+    transform: translateY(-5px);
+}
+
+.comida-item {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.plato-ofrenda span {
+    font-size: 0.8rem;
     color: var(--blanco-hueso);
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-}
-
-.nombre-difunto strong {
-    color: var(--amarillo-oro);
-    font-size: 1.2rem;
-}
-
-.nombre-difunto small {
-    color: var(--naranja-cempasuchil);
-    font-style: italic;
+    font-weight: bold;
 }
 
 /* Calaveras de azúcar */
 .calaveras-azucar {
     display: flex;
+    gap: 20px;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 2rem;
-    margin: 2rem 0;
-    padding: 2rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 15px;
-    border: 2px solid var(--dorado-altar);
 }
 
-.calavera-container {
+.calavera-sugar {
     text-align: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
-.calavera-container:hover {
-    transform: translateY(-10px) scale(1.1);
+.calavera-sugar:hover {
+    transform: scale(1.2) rotate(-5deg);
 }
 
-.calavera-azucar {
-    font-size: 4rem;
-    margin-bottom: 0.5rem;
-    transition: all 0.3s ease;
-    filter: hue-rotate(0deg) saturate(100%);
-    animation: calavera-dance 3s ease-in-out infinite;
+.calavera-sugar .calavera {
+    font-size: 35px;
+    margin-bottom: 5px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
 }
 
-.calavera-azucar:hover {
-    filter: hue-rotate(180deg) saturate(150%) brightness(1.3);
-    animation: calavera-spin 0.5s ease-in-out;
-}
-
-@keyframes calavera-dance {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
-}
-
-@keyframes calavera-spin {
-    0% { transform: rotate(0deg) scale(1); }
-    50% { transform: rotate(180deg) scale(1.2); }
-    100% { transform: rotate(360deg) scale(1); }
-}
-
-.calavera-container span {
+.calavera-sugar span {
+    font-size: 0.8rem;
     color: var(--amarillo-oro);
     font-weight: bold;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
-    font-size: 1.1rem;
 }
 
-/* Velas tradicionales */
-.velas-section {
-    text-align: center;
-    margin: 3rem 0;
-    padding: 2rem;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 15px;
-    border: 2px solid var(--naranja-cempasuchil);
-}
-
-.velas-section h4 {
-    color: var(--amarillo-oro);
-    font-size: 1.8rem;
-    margin-bottom: 2rem;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-}
-
-.velas-container {
+/* Velas de la ofrenda */
+.velas-nivel, .velas-principales {
     display: flex;
+    gap: 15px;
     justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
+    align-items: flex-end;
 }
 
-.vela-tradicional {
+.vela-ofrenda {
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease;
     position: relative;
-    text-align: center;
 }
 
-.vela-tradicional:hover {
+.vela-ofrenda:hover {
     transform: scale(1.1);
 }
 
-.cuerpo-vela {
-    width: 25px;
-    height: 80px;
-    border-radius: 12px;
-    position: relative;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-    margin: 0 auto;
+.vela-ofrenda.grande {
+    transform: scale(1.2);
 }
 
-.cuerpo-vela.naranja {
-    background: linear-gradient(180deg, var(--naranja-cempasuchil) 0%, #cc6600 100%);
-}
-
-.cuerpo-vela.morada {
-    background: linear-gradient(180deg, var(--morado-tradicion) 0%, #660066 100%);
-}
-
-.cuerpo-vela.amarilla {
-    background: linear-gradient(180deg, var(--amarillo-oro) 0%, #ccaa00 100%);
-}
-
-.cuerpo-vela.rosa {
-    background: linear-gradient(180deg, var(--rosa-mexicano) 0%, #cc0066 100%);
-}
-
-.llama-vela {
-    width: 15px;
-    height: 20px;
-    background: radial-gradient(circle, var(--amarillo-oro) 0%, var(--naranja-cempasuchil) 50%, var(--rojo-sangre) 100%);
+.llama {
+    width: 8px;
+    height: 12px;
+    background: radial-gradient(circle, var(--amarillo-oro), var(--naranja-cempasuchil));
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    transform: translateX(-50%);
+    margin: 0 auto 2px;
     opacity: 0;
     transition: opacity 0.3s ease;
-    animation: llama-danza 1.5s ease-in-out infinite alternate;
+    animation: flama-dance 1.5s ease-in-out infinite;
 }
 
-.vela-tradicional.encendida .llama-vela {
+.vela-ofrenda.encendida .llama {
     opacity: 1;
 }
 
-@keyframes llama-danza {
-    0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
-    100% { transform: translateX(-50%) scale(1.1) rotate(3deg); }
+@keyframes flama-dance {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    50% { transform: scale(1.1) rotate(2deg); }
 }
 
-.cera-derretida {
-    width: 30px;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
+.cuerpo-vela {
+    width: 12px;
+    height: 40px;
+    border-radius: 6px;
+    position: relative;
 }
 
-.vela-tradicional.encendida .cera-derretida {
-    opacity: 1;
-}
+.cuerpo-vela.blanca { background: linear-gradient(180deg, #ffffff, #f0f0f0); }
+.cuerpo-vela.naranja { background: linear-gradient(180deg, var(--naranja-cempasuchil), #cc6600); }
+.cuerpo-vela.morada { background: linear-gradient(180deg, var(--morado-tradicion), #4a0048); }
+.cuerpo-vela.amarilla { background: linear-gradient(180deg, var(--amarillo-oro), #ccaa00); }
+.cuerpo-vela.rosa { background: linear-gradient(180deg, var(--rosa-mexicano), #a0005a); }
+.cuerpo-vela.verde { background: linear-gradient(180deg, var(--verde-copal), #006600); }
+.cuerpo-vela.azul { background: linear-gradient(180deg, var(--azul-talavera), #001a66); }
+.cuerpo-vela.roja { background: linear-gradient(180deg, var(--rojo-sangre), #990000); }
 
-/* Flores */
-.flower-arrangement {
+/* Flores de cempasúchil */
+.flores-nivel {
     display: flex;
+    gap: 10px;
     justify-content: center;
-    gap: 1rem;
-    margin-top: 1rem;
+    flex-wrap: wrap;
 }
 
-.flower {
-    font-size: 2.5rem;
-    animation: sway 3s ease-in-out infinite;
-    cursor: pointer;
-    transition: all 0.3s ease;
+.flor-cempasuchil {
+    font-size: 25px;
+    animation: flor-sway 3s ease-in-out infinite;
+    filter: drop-shadow(1px 1px 3px rgba(0,0,0,0.3));
 }
 
-.flower:hover {
-    transform: scale(1.3);
+.flor-cempasuchil:nth-child(even) {
+    animation-delay: 1s;
 }
 
-.flower:nth-child(odd) {
-    animation-delay: 0.5s;
+@keyframes flor-sway {
+    0%, 100% { transform: rotate(-3deg) scale(1); }
+    50% { transform: rotate(3deg) scale(1.05); }
 }
 
-@keyframes sway {
-    0%, 100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
+/* Elementos básicos de la ofrenda */
+.elementos-basicos {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-/* Ofrendas Tradicionales */
-.traditional-offerings {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1.5rem;
-}
-
-.offering-item {
+.elemento-ofrenda {
     text-align: center;
-    padding: 1rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
     border-radius: 15px;
-    border: 1px solid var(--golden-yellow);
-    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
 }
 
-.offering-item:hover {
-    background: rgba(255, 255, 255, 0.15);
+.elemento-ofrenda:hover {
     transform: translateY(-5px);
 }
 
-.offering-icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+.recipiente-agua, .sal-plato, .copal-incienso, .bebida-alcoholica, .objeto-personal {
+    margin-bottom: 8px;
 }
 
-/* Sección de Mensajes */
-.messages-section {
-    background: rgba(0, 0, 0, 0.4);
-    padding: 3rem;
-    border-radius: 20px;
-    margin-bottom: 3rem;
-    border: 2px solid var(--rose-pink);
+.vaso, .plato-sal, .incensario, .botella, .memoria, .teclado {
+    font-size: 25px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
 }
 
-.messages-section h3 {
-    text-align: center;
-    color: var(--rose-pink);
-    font-size: 2rem;
-    margin-bottom: 2rem;
+.elemento-ofrenda span {
+    font-size: 0.8rem;
+    color: var(--blanco-hueso);
+    font-weight: bold;
 }
 
-.message-form {
+/* Alfombra de pétalos */
+.alfombra-petalos {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 3rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    gap: 5px;
+    opacity: 0.7;
 }
 
-.message-form textarea {
-    padding: 1rem;
-    border-radius: 10px;
-    border: 2px solid var(--golden-yellow);
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--cream-white);
+.petalo {
+    font-size: 20px;
+    animation: petalo-float 4s ease-in-out infinite;
+}
+
+.petalo:nth-child(odd) {
+    animation-delay: 2s;
+}
+
+@keyframes petalo-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(180deg); }
+}
+
+/* Controles interactivos */
+.controles-interactivos {
+    text-align: center;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 20px;
+    border: 2px solid var(--dorado-altar);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.controles-header h3 {
+    color: var(--amarillo-oro);
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.controles-header p {
+    color: var(--blanco-hueso);
+    margin-bottom: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+}
+
+.controles-velas {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-control {
+    background: linear-gradient(45deg, var(--naranja-cempasuchil), var(--amarillo-oro));
+    color: var(--negro-mictlan);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
     font-family: 'Cinzel', serif;
     font-size: 1rem;
-    min-height: 100px;
+}
+
+.btn-control:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,140,0,0.4);
+}
+
+/* Libro de recuerdos */
+.libro-recuerdos {
+    background: linear-gradient(135deg, var(--cafe-barro), var(--negro-mictlan));
+    padding: 40px;
+    border-radius: 20px;
+    margin: 40px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.libro-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.libro-header h3 {
+    color: var(--amarillo-oro);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.libro-header p {
+    color: var(--blanco-hueso);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+}
+
+.pergamino-mensaje {
+    background: var(--blanco-hueso);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: inset 0 0 20px rgba(139, 69, 19, 0.3);
+}
+
+.pergamino-mensaje textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 2px solid var(--cafe-barro);
+    border-radius: 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--negro-mictlan);
+    background: #faf5e6;
     resize: vertical;
 }
 
-.message-form input {
-    padding: 0.8rem;
+.pergamino-mensaje input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 2px solid var(--cafe-barro);
     border-radius: 10px;
-    border: 2px solid var(--golden-yellow);
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--cream-white);
+    font-family: 'Cinzel', serif;
+    color: var(--negro-mictlan);
+    background: #faf5e6;
+}
+
+.pergamino-mensaje button {
+    background: linear-gradient(45deg, var(--dorado-altar), var(--amarillo-oro));
+    color: var(--negro-mictlan);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
     font-family: 'Cinzel', serif;
     font-size: 1rem;
-}
-
-.message-form button {
-    padding: 1rem 2rem;
-    background: linear-gradient(45deg, var(--rose-pink), var(--primary-orange));
-    color: white;
-    border: none;
-    border-radius: 25px;
-    font-family: 'Cinzel', serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
     transition: all 0.3s ease;
+    width: 100%;
 }
 
-.message-form button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(255, 0, 110, 0.3);
+.pergamino-mensaje button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(184,134,11,0.4);
 }
 
-.messages-display {
+.mensajes-altar {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
+    gap: 20px;
 }
 
-.message-card {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 1.5rem;
+.pergamino-recuerdo {
+    background: var(--blanco-hueso);
+    padding: 20px;
     border-radius: 15px;
-    border-left: 4px solid var(--golden-yellow);
-    transition: all 0.3s ease;
+    color: var(--negro-mictlan);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    border-left: 5px solid var(--dorado-altar);
 }
 
-.message-card:hover {
-    background: rgba(255, 255, 255, 0.15);
-    transform: translateY(-5px);
+.sello-universitario {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 15px;
 }
 
-.message-card p {
-    margin-bottom: 1rem;
+.pergamino-recuerdo p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
     font-style: italic;
-    line-height: 1.6;
 }
 
-.message-card small {
-    color: var(--golden-yellow);
-    font-weight: 600;
+.pergamino-recuerdo small {
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    color: var(--cafe-barro);
+    float: right;
 }
 
-/* Galería de Recuerdos */
-.memories-gallery {
-    background: rgba(0, 0, 0, 0.3);
-    padding: 3rem;
+/* Oración final */
+.oracion-final {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.marco-oracion {
+    background: linear-gradient(135deg, var(--morado-tradicion), var(--negro-mictlan));
+    padding: 40px;
     border-radius: 20px;
-    margin-bottom: 3rem;
-    border: 2px solid var(--primary-orange);
+    border: 3px solid var(--dorado-altar);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-.memories-gallery h3 {
-    text-align: center;
-    color: var(--primary-orange);
+.marco-oracion h3 {
+    color: var(--amarillo-oro);
     font-size: 2rem;
-    margin-bottom: 2rem;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
-
-.memory-card {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 2rem;
-    border-radius: 15px;
-    text-align: center;
-    border: 2px solid var(--primary-orange);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.memory-card:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-10px) scale(1.05);
-    box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
-}
-
-.memory-image {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    filter: grayscale(50%);
-    transition: filter 0.3s ease;
-}
-
-.memory-card:hover .memory-image {
-    filter: grayscale(0%);
+.texto-oracion p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: var(--blanco-hueso);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
 }
 
 /* Footer */
-.footer {
-    background: rgba(0, 0, 0, 0.6);
-    padding: 3rem 2rem;
+.footer-tradicional {
+    background: linear-gradient(135deg, var(--negro-mictlan), var(--morado-tradicion));
+    padding: 40px 20px;
     text-align: center;
-    border-top: 3px solid var(--golden-yellow);
+    margin-top: 50px;
+}
+
+.footer-decoracion {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.decoracion-item {
+    font-size: 35px;
+    animation: footer-dance 3s ease-in-out infinite;
+}
+
+.decoracion-item:nth-child(odd) {
+    animation-delay: 1s;
+}
+
+@keyframes footer-dance {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.footer-content h4 {
+    color: var(--amarillo-oro);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
 }
 
 .footer-content p {
-    margin-bottom: 1rem;
+    color: var(--blanco-hueso);
+    margin-bottom: 10px;
+    font-family: 'Dancing Script', cursive;
     font-size: 1.1rem;
 }
 
-.music-controls {
-    margin-top: 2rem;
+.controles-ceremonia {
+    margin: 25px 0;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-.music-controls button {
-    padding: 0.8rem 1.5rem;
-    background: linear-gradient(45deg, var(--deep-purple), var(--dark-blue));
-    color: white;
-    border: 2px solid var(--golden-yellow);
+.controles-ceremonia button {
+    background: linear-gradient(45deg, var(--verde-copal), var(--azul-talavera));
+    color: var(--blanco-hueso);
+    border: none;
+    padding: 12px 25px;
     border-radius: 25px;
-    font-family: 'Cinzel', serif;
+    font-weight: bold;
     cursor: pointer;
+    font-family: 'Cinzel', serif;
     transition: all 0.3s ease;
-    margin: 0 0.5rem;
 }
 
-.music-controls button:hover {
-    background: linear-gradient(45deg, var(--rose-pink), var(--primary-orange));
+.controles-ceremonia button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(255, 210, 63, 0.3);
+    box-shadow: 0 5px 15px rgba(34,139,34,0.4);
+}
+
+.firma-institucional {
+    margin-top: 25px;
+    border-top: 2px solid var(--dorado-altar);
+    padding-top: 15px;
+}
+
+.firma-institucional p {
+    font-size: 0.9rem;
+    color: var(--blanco-hueso);
+    opacity: 0.8;
+}
+
+/* Prevenir opacidad no deseada */
+.header, .altar-container, .ofrenda-tradicional, .footer-tradicional {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+/* Asegurar que elementos principales mantengan visibilidad */
+main, section, header, footer {
+    opacity: 1 !important;
 }
 
 /* Responsive Design */
+@media (max-width: 1024px) {
+    .nivel-3 { width: 500px; height: 180px; }
+    .nivel-2 { width: 650px; height: 220px; }
+    .nivel-1 { width: 800px; height: 270px; }
+    
+    .main-title { font-size: 2.8rem; }
+    .subtitle { font-size: 1.6rem; }
+}
+
 @media (max-width: 768px) {
-    .main-title {
-        font-size: 2.5rem;
+    .nivel-3 { width: 350px; height: 150px; }
+    .nivel-2 { width: 450px; height: 180px; }
+    .nivel-1 { width: 550px; height: 220px; }
+    
+    .main-title { font-size: 2.2rem; }
+    .subtitle { font-size: 1.4rem; }
+    .university-name { font-size: 1.2rem; }
+    
+    .plataforma-altar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
     }
     
-    .subtitle {
-        font-size: 1.5rem;
+    .fotos-difuntos, .comida-ofrenda, .calaveras-azucar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
     }
     
-    .altar-container {
-        padding: 1rem;
-    }
-    
-    .altar {
-        padding: 2rem;
-    }
-    
-    .candles-container {
-        gap: 1rem;
-    }
-    
-    .computer-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .messages-section,
-    .memories-gallery {
-        padding: 2rem;
+    .elementos-basicos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
     }
 }
 
 @media (max-width: 480px) {
-    .main-title {
-        font-size: 2rem;
-    }
+    .nivel-3 { width: 280px; height: 120px; }
+    .nivel-2 { width: 320px; height: 150px; }
+    .nivel-1 { width: 360px; height: 180px; }
     
-    .header {
-        padding: 2rem 1rem;
-    }
-    
-    .altar {
-        padding: 1.5rem;
-    }
-    
-    .messages-section,
-    .memories-gallery {
-        padding: 1.5rem;
-    }
+    .main-title { font-size: 1.8rem; }
+    .papel-banner { flex-wrap: wrap; }
+    .controles-velas { flex-direction: column; align-items: center; }
+    .mensajes-altar { grid-template-columns: 1fr; }
+}
+
+/* Animaciones especiales para interacciones */
+.efecto-parpadeo {
+    animation: vela-parpadeo 0.5s ease-in-out 3;
+}
+
+@keyframes vela-parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.efecto-encendido {
+    animation: vela-encendido 1s ease-out;
+}
+
+@keyframes vela-encendido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
 }
